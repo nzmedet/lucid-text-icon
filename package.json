@@ -1,0 +1,38 @@
+{
+  "name": "lucide-text-icon",
+  "version": "0.1.0",
+  "description": "Deterministic text-to-Lucide icon name mapping for lucide-react-native",
+  "license": "MIT",
+  "author": "nzmedet",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src/generated/iconIndex.json"
+  ],
+  "scripts": {
+    "generate-index": "tsx scripts/generate-index.ts",
+    "prebuild": "npm run generate-index",
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "pretest": "npm run generate-index",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-static": "^0.425.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "tsup": "^8.1.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}
